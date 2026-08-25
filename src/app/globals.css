@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Oak Academy design tokens
+   Palette drawn from the Oak Academy crest: forest green shield, oak canopy,
+   and the gold fruit on the tree. Cream paper keeps it warm rather than
+   corporate — premium, but built for parents, not investors.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-oak-50:  #F1F8F2;
+  --color-oak-100: #DCEFE0;
+  --color-oak-200: #B6DEC0;
+  --color-oak-300: #83C69A;
+  --color-oak-400: #4CAA73;
+  --color-oak-500: #1E8E52;
+  --color-oak-600: #0E7A42;
+  --color-oak-700: #0B6035;
+  --color-oak-800: #0A4A2A;
+  --color-oak-900: #063020;
+  --color-oak-950: #031C13;
+
+  --color-gold-100: #FBF0D4;
+  --color-gold-200: #F6E0A6;
+  --color-gold-300: #F0CC70;
+  --color-gold-400: #E8B23A;
+  --color-gold-500: #D19A22;
+  --color-gold-600: #A87615;
+
+  --color-cream:     #FBF9F3;
+  --color-cream-100: #F5F1E7;
+  --color-ink:       #10201A;
+  --color-ink-muted: #4A5B53;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --shadow-soft: 0 1px 2px rgb(6 48 32 / 0.04), 0 8px 24px -8px rgb(6 48 32 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(6 48 32 / 0.05), 0 24px 48px -16px rgb(6 48 32 / 0.18);
+  --shadow-glow: 0 24px 64px -20px rgb(14 122 66 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-oak-600);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oak-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Display type: Fraunces at a high optical size reads editorial, not techy. */
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 40;
+    letter-spacing: -0.02em;
+  }
+
+  .text-balance-tight { text-wrap: balance; }
+  .text-pretty-body   { text-wrap: pretty; }
+
+  /* Paper grain — keeps large cream areas from looking flat on big screens. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hairline { border-color: color-mix(in oklab, var(--color-oak-900) 12%, transparent); }
+}
+
+/* Marquee used by the testimonial and subject rails. */
+@keyframes oak-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee {
+  animation: oak-marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-paused:hover .animate-marquee { animation-play-state: paused; }
+
+@keyframes oak-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.animate-float { animation: oak-float 6s ease-in-out infinite; }
+
+/* Hide scrollbars on horizontal snap rails without losing keyboard scrolling. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
